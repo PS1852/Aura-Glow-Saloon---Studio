@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura Glow Salon & Studio</title>
+    <meta name="description" content="A premium, modern salon website offering expert hair, skin, and bridal services.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              'aura-gold': '#C4A484',
+              'aura-beige': '#F5F5F0',
+              'aura-brown': '#5D4037',
+              'aura-blush': '#FCE4EC',
+            },
+            keyframes: {
+              'fade-in-up': {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'fade-in-down': {
+                '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            },
+            animation: {
+              'fade-in-up': 'fade-in-up 0.8s ease-out',
+              'fade-in-down': 'fade-in-down 0.3s ease-out',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Custom selection color */
+      ::selection {
+        background-color: #FECDD3; /* rose-200 */
+        color: #1C1917; /* stone-900 */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-stone-50 text-stone-800 antialiased font-sans">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center gap-2">
+            <div class="bg-stone-900 text-white p-1.5 rounded-full">
+              <i data-lucide="scissors" class="w-5 h-5"></i>
+            </div>
+            <span id="nav-logo-text" class="font-serif text-2xl font-bold tracking-wide text-white transition-colors duration-300">
+              Aura Glow
+            </span>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#home" class="nav-link text-sm font-medium uppercase tracking-wider text-white/90 hover:text-white transition-colors">Home</a>
+            <a href="#features" class="nav-link text-sm font-medium uppercase tracking-wider text-white/90 hover:text-white transition-colors">About</a>
+            <a href="#services" class="nav-link text-sm font-medium uppercase tracking-wider text-white/90 hover:text-white transition-colors">Services</a>
+            <a href="#gallery" class="nav-link text-sm font-medium uppercase tracking-wider text-white/90 hover:text-white transition-colors">Gallery</a>
+            <a href="#contact" class="nav-link text-sm font-medium uppercase tracking-wider text-white/90 hover:text-white transition-colors">Contact</a>
+            
+            <a href="#contact" id="nav-cta" class="px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white text-stone-900 hover:bg-stone-100">
+              Book Now
+            </a>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button id="mobile-menu-btn" class="p-2 rounded-md text-white transition-colors duration-300">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute top-full left-0 w-full animate-fade-in-down border-t border-gray-100">
+        <div class="px-4 pt-2 pb-6 space-y-2">
+          <a href="#home" class="mobile-link block px-3 py-3 text-base font-medium text-stone-600 hover:text-rose-500 hover:bg-rose-50 rounded-md">Home</a>
+          <a href="#features" class="mobile-link block px-3 py-3 text-base font-medium text-stone-600 hover:text-rose-500 hover:bg-rose-50 rounded-md">About</a>
+          <a href="#services" class="mobile-link block px-3 py-3 text-base font-medium text-stone-600 hover:text-rose-500 hover:bg-rose-50 rounded-md">Services</a>
+          <a href="#gallery" class="mobile-link block px-3 py-3 text-base font-medium text-stone-600 hover:text-rose-500 hover:bg-rose-50 rounded-md">Gallery</a>
+          <a href="#contact" class="mobile-link block px-3 py-3 text-base font-medium text-stone-600 hover:text-rose-500 hover:bg-rose-50 rounded-md">Contact</a>
+          <a href="#contact" class="mobile-link block w-full text-center mt-4 px-5 py-3 rounded-md font-semibold bg-stone-900 text-white hover:bg-stone-800">
+            Book Appointment
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2070&auto=format&fit=crop"
+          alt="Luxury Salon Interior"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-stone-900/40 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-transparent to-transparent"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+        <div class="animate-fade-in-up">
+          <span class="inline-block py-1 px-3 border border-white/30 rounded-full text-white/90 text-xs sm:text-sm font-medium tracking-[0.2em] uppercase mb-4 backdrop-blur-sm">
+            Premium Salon Experience
+          </span>
+          <h1 class="font-serif text-3xl sm:text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+            Where Beauty Meets <span class="text-rose-200 italic">Confidence</span>
+          </h1>
+          <p class="text-base sm:text-lg md:text-xl text-white/90 mb-10 font-light max-w-2xl mx-auto px-4">
+            Experience world-class hair, skin, and grooming services in the heart of Pune. 
+            Relax, rejuvenate, and let your aura glow.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center px-4">
+            <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 bg-white text-stone-900 text-sm font-bold tracking-widest uppercase rounded-sm hover:bg-rose-50 transition-transform hover:-translate-y-1 shadow-lg">
+              Book Appointment
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center px-8 py-4 border border-white text-white text-sm font-bold tracking-widest uppercase rounded-sm hover:bg-white/10 transition-transform hover:-translate-y-1">
+              View Services <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-16 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 md:mb-16">
+          <h2 class="font-serif text-3xl md:text-4xl text-stone-900 mb-4">Why Choose Aura Glow?</h2>
+          <div class="w-20 h-1 bg-rose-300 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+          <!-- Item 1 -->
+          <div class="group p-8 border border-stone-100 bg-stone-50 hover:border-rose-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 rounded-lg text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-100 text-rose-500 mb-6 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+              <i data-lucide="shield-check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">Impeccable Hygiene</h3>
+            <p class="text-stone-600 leading-relaxed">We adhere to the strictest sanitization protocols. Every tool is sterilized, and safety is our priority.</p>
+          </div>
+          <!-- Item 2 -->
+          <div class="group p-8 border border-stone-100 bg-stone-50 hover:border-rose-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 rounded-lg text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-100 text-rose-500 mb-6 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+              <i data-lucide="user-check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">Expert Stylists</h3>
+            <p class="text-stone-600 leading-relaxed">Our team consists of certified professionals with years of experience in high-fashion styling.</p>
+          </div>
+          <!-- Item 3 -->
+          <div class="group p-8 border border-stone-100 bg-stone-50 hover:border-rose-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 rounded-lg text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-100 text-rose-500 mb-6 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+              <i data-lucide="star" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">Premium Products</h3>
+            <p class="text-stone-600 leading-relaxed">We only use top-tier global brands like L'Oréal Professional, MAC, and Kerastase.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-16 md:py-20 bg-stone-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 md:mb-16">
+          <span class="text-rose-500 font-medium tracking-widest uppercase text-sm">Our Expertise</span>
+          <h2 class="font-serif text-3xl md:text-5xl text-stone-900 mt-2 mb-6">Premium Services</h2>
+          <p class="text-stone-600 max-w-2xl mx-auto">
+            Indulge in a wide range of beauty and grooming treatments designed to help you look and feel your absolute best.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Service 1 -->
+          <div class="group relative h-[400px] overflow-hidden rounded-lg shadow-md cursor-pointer">
+            <div class="absolute inset-0">
+              <!-- Precision Haircuts Image -->
+              <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=800&auto=format&fit=crop" alt="Haircut" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-stone-900/40 group-hover:bg-stone-900/60 transition-colors duration-300"></div>
+            </div>
+            <div class="absolute inset-0 flex flex-col justify-end p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <div class="mb-4 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-75">
+                 <span class="inline-block p-2 bg-rose-500 rounded-full mb-2">
+                   <i data-lucide="scissors" class="w-5 h-5"></i>
+                 </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold mb-2">Precision Haircuts</h3>
+              <div class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300">
+                <p class="text-white/80 text-sm mb-4 line-clamp-3 opacity-0 group-hover:opacity-100 transition-opacity delay-100">Expert cuts tailored to your face shape and lifestyle by our master stylists.</p>
+                <p class="font-medium text-rose-300 opacity-0 group-hover:opacity-100 transition-opacity delay-150">₹800 - ₹2500</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="group relative h-[400px] overflow-hidden rounded-lg shadow-md cursor-pointer">
+            <div class="absolute inset-0">
+              <!-- UPDATED: Hair Styling Image (Fixed Link) -->
+              <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?q=80&w=800&auto=format&fit=crop" alt="Styling" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-stone-900/40 group-hover:bg-stone-900/60 transition-colors duration-300"></div>
+            </div>
+            <div class="absolute inset-0 flex flex-col justify-end p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <div class="mb-4 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-75">
+                 <span class="inline-block p-2 bg-rose-500 rounded-full mb-2">
+                   <i data-lucide="sparkles" class="w-5 h-5"></i>
+                 </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold mb-2">Hair Styling & Color</h3>
+              <div class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300">
+                <p class="text-white/80 text-sm mb-4 line-clamp-3 opacity-0 group-hover:opacity-100 transition-opacity delay-100">From balayage to keratin treatments, we bring vibrancy to your locks.</p>
+                <p class="font-medium text-rose-300 opacity-0 group-hover:opacity-100 transition-opacity delay-150">₹2000 - ₹8000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="group relative h-[400px] overflow-hidden rounded-lg shadow-md cursor-pointer">
+            <div class="absolute inset-0">
+              <!-- Facial Image -->
+              <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop" alt="Facial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-stone-900/40 group-hover:bg-stone-900/60 transition-colors duration-300"></div>
+            </div>
+            <div class="absolute inset-0 flex flex-col justify-end p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <div class="mb-4 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-75">
+                 <span class="inline-block p-2 bg-rose-500 rounded-full mb-2">
+                   <i data-lucide="flower" class="w-5 h-5"></i>
+                 </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold mb-2">Rejuvenating Facials</h3>
+              <div class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300">
+                <p class="text-white/80 text-sm mb-4 line-clamp-3 opacity-0 group-hover:opacity-100 transition-opacity delay-100">Deep cleansing and hydration using premium organic products for a radiant glow.</p>
+                <p class="font-medium text-rose-300 opacity-0 group-hover:opacity-100 transition-opacity delay-150">₹1500 - ₹5000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="group relative h-[400px] overflow-hidden rounded-lg shadow-md cursor-pointer">
+            <div class="absolute inset-0">
+              <!-- Makeup Image -->
+              <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop" alt="Makeup" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-stone-900/40 group-hover:bg-stone-900/60 transition-colors duration-300"></div>
+            </div>
+            <div class="absolute inset-0 flex flex-col justify-end p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <div class="mb-4 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-75">
+                 <span class="inline-block p-2 bg-rose-500 rounded-full mb-2">
+                   <i data-lucide="palette" class="w-5 h-5"></i>
+                 </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold mb-2">Bridal & Party Makeup</h3>
+              <div class="h-0 group-hover:h-auto overflow-hidden transition-all duration-300">
+                <p class="text-white/80 text-sm mb-4 line-clamp-3 opacity-0 group-hover:opacity-100 transition-opacity delay-100">Look your absolute best for your special day with our HD and Airbrush makeup.</p>
+                <p class="font-medium text-rose-300 opacity-0 group-hover:opacity-100 transition-opacity delay-150">₹3000 - ₹15000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-12 text-center">
+          <a href="#contact" class="inline-block border-b-2 border-stone-900 text-stone-900 pb-1 font-semibold hover:text-rose-600 hover:border-rose-600 transition-colors">
+            View Full Price List
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-16 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+          <div>
+            <h2 class="font-serif text-3xl md:text-4xl text-stone-900 mb-2">Our Portfolio</h2>
+            <p className="text-stone-600">A glimpse into the Aura Glow experience.</p>
+          </div>
+          <a href="#" class="flex items-center gap-2 text-rose-500 font-medium hover:text-rose-700 transition-colors">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+            Follow us on Instagram
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <!-- Item 1: Large -->
+          <div class="relative group overflow-hidden rounded-lg col-span-2 row-span-2 aspect-square md:aspect-auto">
+            <img 
+              src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?q=80&w=800&auto=format&fit=crop" 
+              alt="Salon Interior" 
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/60 to-transparent">
+              <span class="text-white text-sm font-medium">Interior</span>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="relative group overflow-hidden rounded-lg aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop" 
+              alt="Manicure" 
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/60 to-transparent">
+              <span class="text-white text-sm font-medium">Nails</span>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="relative group overflow-hidden rounded-lg aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1595476103518-3c8ad039f0a2?q=80&w=800&auto=format&fit=crop" 
+              alt="Hair Styling" 
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/60 to-transparent">
+              <span class="text-white text-sm font-medium">Hair</span>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="relative group overflow-hidden rounded-lg aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?q=80&w=800&auto=format&fit=crop" 
+              alt="Spa Essentials" 
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/60 to-transparent">
+              <span class="text-white text-sm font-medium">Spa</span>
+            </div>
+          </div>
+          <!-- Item 5 -->
+          <div class="relative group overflow-hidden rounded-lg aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=800&auto=format&fit=crop" 
+              alt="Stylist at work" 
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/60 to-transparent">
+              <span class="text-white text-sm font-medium">Hair</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 md:py-20 bg-rose-50/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 md:mb-16">
+          <h2 class="font-serif text-3xl md:text-4xl text-stone-900 mb-4">Client Love</h2>
+          <p className="text-stone-600">Don't just take our word for it.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Review 1 -->
+          <div class="bg-white p-8 rounded-xl shadow-sm border border-rose-100 relative">
+            <div class="absolute -top-4 right-8 bg-rose-400 text-white p-2 rounded-full shadow-lg">
+              <i data-lucide="quote" class="w-5 h-5 fill-current"></i>
+            </div>
+            <div class="flex gap-1 mb-4 text-yellow-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-stone-700 italic mb-6 leading-relaxed">"Aura Glow is hands down the best salon in Pune. The ambiance is so calming, and their facials are magic!"</p>
+            <div>
+              <h4 class="font-bold text-stone-900">Priya Sharma</h4>
+              <span class="text-sm text-rose-400">Regular Client</span>
+            </div>
+          </div>
+          <!-- Review 2 -->
+          <div class="bg-white p-8 rounded-xl shadow-sm border border-rose-100 relative">
+            <div class="absolute -top-4 right-8 bg-rose-400 text-white p-2 rounded-full shadow-lg">
+              <i data-lucide="quote" class="w-5 h-5 fill-current"></i>
+            </div>
+            <div class="flex gap-1 mb-4 text-yellow-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-stone-700 italic mb-6 leading-relaxed">"They made me look like a dream on my wedding day. The makeup was natural yet glamorous. Highly recommend!"</p>
+            <div>
+              <h4 class="font-bold text-stone-900">Anjali Desai</h4>
+              <span class="text-sm text-rose-400">Bride</span>
+            </div>
+          </div>
+          <!-- Review 3 -->
+          <div class="bg-white p-8 rounded-xl shadow-sm border border-rose-100 relative">
+            <div class="absolute -top-4 right-8 bg-rose-400 text-white p-2 rounded-full shadow-lg">
+              <i data-lucide="quote" class="w-5 h-5 fill-current"></i>
+            </div>
+            <div class="flex gap-1 mb-4">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 text-gray-300 fill-current"></i>
+            </div>
+            <p class="text-stone-700 italic mb-6 leading-relaxed">"Great haircut and beard trim. Professional staff who actually listen to what you want."</p>
+            <div>
+              <h4 class="font-bold text-stone-900">Rohan Mehta</h4>
+              <span class="text-sm text-rose-400">Grooming Services</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 md:py-20 bg-stone-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
+          
+          <!-- Contact Information -->
+          <div>
+            <span class="text-rose-400 font-medium tracking-widest uppercase text-sm">Get In Touch</span>
+            <h2 class="font-serif text-3xl md:text-5xl mt-2 mb-8">Visit Aura Glow</h2>
+            
+            <div class="space-y-8">
+              <div class="flex items-start gap-4">
+                <div class="bg-stone-800 p-3 rounded-full text-rose-300 shrink-0">
+                  <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg mb-1">Our Location</h3>
+                  <p class="text-stone-300 leading-relaxed max-w-xs">Shop 12, Emerald Plaza, MG Road, Pune, Maharashtra 411001</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="bg-stone-800 p-3 rounded-full text-rose-300 shrink-0">
+                  <i data-lucide="phone" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg mb-1">Phone & WhatsApp</h3>
+                  <p class="text-stone-300">+91 98765 43210</p>
+                  <a 
+                    href="https://wa.me/919876543210" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-block mt-2 text-sm text-green-400 hover:text-green-300 underline"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="bg-stone-800 p-3 rounded-full text-rose-300 shrink-0">
+                  <i data-lucide="mail" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg mb-1">Email Us</h3>
+                  <p class="text-stone-300">hello@auraglowstudio.in</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="bg-stone-800 p-3 rounded-full text-rose-300 shrink-0">
+                  <i data-lucide="clock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg mb-1">Opening Hours</h3>
+                  <div class="grid grid-cols-2 gap-x-8 text-stone-300">
+                    <span>Mon - Fri:</span>
+                    <span>10:00 AM - 08:00 PM</span>
+                    <span>Sat - Sun:</span>
+                    <span>09:00 AM - 09:00 PM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map & Quick Form -->
+          <div class="space-y-8">
+            <!-- Embedded Map Placeholder -->
+            <div class="w-full h-64 bg-stone-800 rounded-lg overflow-hidden border border-stone-700">
+               <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.1!2d73.85!3d18.52!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDMxJzEyLjAiTiA3M8KwNTEnMDAuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                title="Salon Location"
+                class="opacity-80 hover:opacity-100 transition-opacity"
+              ></iframe>
+            </div>
+
+            <div class="bg-stone-800 p-8 rounded-lg">
+              <h3 class="text-xl font-serif mb-4">Quick Appointment Request</h3>
+              <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you! We have received your request.');">
+                <div class="grid grid-cols-2 gap-4">
+                  <input type="text" placeholder="Name" class="w-full bg-stone-700 border-none rounded p-3 text-white placeholder-stone-400 focus:ring-2 focus:ring-rose-400 outline-none" required />
+                  <input type="tel" placeholder="Phone" class="w-full bg-stone-700 border-none rounded p-3 text-white placeholder-stone-400 focus:ring-2 focus:ring-rose-400 outline-none" required />
+                </div>
+                <select class="w-full bg-stone-700 border-none rounded p-3 text-white focus:ring-2 focus:ring-rose-400 outline-none">
+                  <option value="" disabled selected>Select Service</option>
+                  <option value="hair">Haircut & Styling</option>
+                  <option value="facial">Facial & Skin</option>
+                  <option value="makeup">Makeup</option>
+                  <option value="other">Other</option>
+                </select>
+                <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded transition-colors flex items-center justify-center gap-2">
+                  Send Request <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-12 border-t border-stone-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div class="col-span-1 md:col-span-2">
+             <div class="flex items-center gap-2 mb-4 text-white">
+                <i data-lucide="scissors" class="w-6 h-6"></i>
+                <span class="font-serif text-2xl font-bold">Aura Glow</span>
+              </div>
+            <p class="text-sm max-w-sm leading-relaxed">
+              Elevating beauty standards in Pune since 2018. We believe in providing a luxurious, hygienic, and personalized experience for every client.
+            </p>
+          </div>
+          
+          <div>
+            <h4 class="text-white font-bold mb-4">Services</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-rose-400 transition-colors">Hair Cutting & Styling</a></li>
+              <li><a href="#" class="hover:text-rose-400 transition-colors">Bridal Makeup</a></li>
+              <li><a href="#" class="hover:text-rose-400 transition-colors">Premium Facials</a></li>
+              <li><a href="#" class="hover:text-rose-400 transition-colors">Nail Artistry</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-bold mb-4">Legal</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-rose-400 transition-colors">Privacy Policy</a></li>
+              <li><a href="#" class="hover:text-rose-400 transition-colors">Terms of Service</a></li>
+              <li><a href="#" class="hover:text-rose-400 transition-colors">Cancellation Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-xs">© <span id="year"></span> Aura Glow Salon & Studio. All rights reserved.</p>
+          <div class="flex gap-4">
+            <a href="#" class="text-stone-400 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="#" class="text-stone-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" class="text-stone-400 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Update Year in Footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile Menu Logic
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      const mobileIcon = mobileBtn.querySelector('i'); // Get the icon element inside the button
+
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        
+        // Toggle icon between menu and x
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileIcon.setAttribute('data-lucide', 'menu');
+        } else {
+          mobileIcon.setAttribute('data-lucide', 'x');
+        }
+        lucide.createIcons(); // Re-render icon
+      });
+
+      // Close mobile menu when a link is clicked
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileIcon.setAttribute('data-lucide', 'menu');
+          lucide.createIcons();
+        });
+      });
+
+      // Navbar Scroll Logic
+      const navbar = document.getElementById('navbar');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const navCta = document.getElementById('nav-cta');
+      const navLogoText = document.getElementById('nav-logo-text');
+      const mobileMenuBtnIcon = document.getElementById('mobile-menu-btn');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          // Scrolled State
+          navbar.classList.remove('bg-transparent', 'py-5');
+          navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+          
+          navLogoText.classList.remove('text-white');
+          navLogoText.classList.add('text-stone-900');
+          
+          mobileMenuBtnIcon.classList.remove('text-white');
+          mobileMenuBtnIcon.classList.add('text-stone-900');
+
+          navLinks.forEach(link => {
+            link.classList.remove('text-white/90', 'hover:text-white');
+            link.classList.add('text-stone-600', 'hover:text-rose-400');
+          });
+
+          navCta.classList.remove('bg-white', 'text-stone-900', 'hover:bg-stone-100');
+          navCta.classList.add('bg-stone-900', 'text-white', 'hover:bg-stone-700');
+
+        } else {
+          // Top State
+          navbar.classList.add('bg-transparent', 'py-5');
+          navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+          
+          navLogoText.classList.add('text-white');
+          navLogoText.classList.remove('text-stone-900');
+          
+          mobileMenuBtnIcon.classList.add('text-white');
+          mobileMenuBtnIcon.classList.remove('text-stone-900');
+
+          navLinks.forEach(link => {
+            link.classList.add('text-white/90', 'hover:text-white');
+            link.classList.remove('text-stone-600', 'hover:text-rose-400');
+          });
+
+          navCta.classList.add('bg-white', 'text-stone-900', 'hover:bg-stone-100');
+          navCta.classList.remove('bg-stone-900', 'text-white', 'hover:bg-stone-700');
+        }
+      });
+    </script>
+  </body>
+</html>
